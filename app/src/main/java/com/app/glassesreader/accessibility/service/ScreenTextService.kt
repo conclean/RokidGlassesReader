@@ -1,6 +1,8 @@
 package com.app.glassesreader.accessibility.service
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.graphics.Path
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -9,6 +11,7 @@ import com.app.glassesreader.accessibility.ScreenTextPublisher
 
 /**
  * ScreenTextService 通过无障碍事件获取当前屏幕上的文字信息。
+ * 另提供 Shortcut 翻页用的点击手势（右=下一页，左=上一页）。
  */
 class ScreenTextService : AccessibilityService() {
 
@@ -18,6 +21,7 @@ class ScreenTextService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        instance = this
         Log.i(TAG, "ScreenTextService connected")
     }
 
@@ -58,10 +62,31 @@ class ScreenTextService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        if (instance === this) {
+            instance = null
+        }
         super.onDestroy()
         ScreenTextPublisher.clear()
         lastSnapshot = ""
         Log.i(TAG, "ScreenTextService destroyed")
+    }
+
+    /** 下一页：点屏幕右侧约 95% 宽度、垂直居中（靠边，少点到正文批注） */
+    fun tapRightForNextPage(): Boolean = tapAtRatio(xRatio = 0.95f, yRatio = 0.50f)
+
+    /** 上一页：点屏幕左侧约 5% 宽度、垂直居中 */
+    fun tapLeftForPrevPage(): Boolean = tapAtRatio(xRatio = 0.05f, yRatio = 0.50f)
+
+    private fun tapAtRatio(xRatio: Float, yRatio: Float): Boolean {
+        val dm = resources.displayMetrics
+        val x = dm.widthPixels * xRatio
+        val y = dm.heightPixels * yRatio
+        val path = Path().apply { moveTo(x, y) }
+        val stroke = GestureDescription.StrokeDescription(path, 0, 50)
+        val gesture = GestureDescription.Builder().addStroke(stroke).build()
+        val ok = dispatchGesture(gesture, null, null)
+        Log.d(TAG, "tapAtRatio x=$x y=$y ok=$ok")
+        return ok
     }
 
     /**
@@ -141,6 +166,9 @@ class ScreenTextService : AccessibilityService() {
 
     companion object {
         private const val TAG = "ScreenTextService"
+
+        @Volatile
+        var instance: ScreenTextService? = null
+            private set
     }
 }
-

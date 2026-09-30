@@ -33,6 +33,24 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- Shortcut / AI 键：下一页、上一页（透明页触发无障碍点击） -->
+        <activity
+            android:name=".PageTurnActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GlassesReader.PageTurn">
+            <intent-filter>
+                <action android:name="com.app.glassesreader.action.PAGE_NEXT" />
+                <action android:name="com.app.glassesreader.action.PAGE_PREV" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".ui.screens.DeviceScanActivity"

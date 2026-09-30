@@ -2,4 +2,13 @@
 <resources>
 
     <style name="Theme.GlassesReader" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Shortcut 翻页入口：透明无界面，尽快结束 -->
+    <style name="Theme.GlassesReader.PageTurn" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>
