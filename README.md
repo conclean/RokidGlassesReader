@@ -208,7 +208,7 @@ cd GlassesReader
 | --- | --- |
 | **1.x（冻结）** | `main` 停留在 **v1.2.2**（CXR-M 直连）。**暂不维护**新功能；GitHub Release 仍可供下载 |
 | **2.x（开发中）** | 分支 **`v2/cxr-l`**：升级 CXR-L、后续 2.x 功能均在此开发 |
-| **当前包版本** | `versionName` = `2.0.0-dev`，`versionCode` = `20`（仅开发/内测；正式首发拟为 `2.0.0`） |
+| **当前包版本** | `versionName` = `2.0.0-dev`，`versionCode` = `21`（仅开发/内测；正式首发拟为 `2.0.0`） |
 | **versionCode** | 自 20 起每次对外 APK +1；正式 `2.0.0` 及之后按语义化版本递增 `versionName` |
 
 稳定后计划将 `v2/cxr-l` 合回 `main` 并打 tag `v2.0.0`；此后默认只维护 2.x。

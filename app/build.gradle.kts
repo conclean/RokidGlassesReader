@@ -27,7 +27,7 @@ android {
         // CXR-L 文档要求 minSdk 31（Android 12+）
         minSdk = 31
         targetSdk = 35
-        versionCode = 20
+        versionCode = 21
         versionName = "2.0.0-dev"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
